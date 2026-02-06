@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BloodConnect - Save Lives Together</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e63946;
+            --primary-dark: #c5303d;
+            --secondary: #457b9d;
+            --accent: #f4a261;
+            --success: #2a9d8f;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #2b2d42;
+            --text-light: #6c757d;
+            --border: #e9ecef;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        .header {
+            background: var(--card-bg);
+            box-shadow: 0 2px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "❤️";
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links .btn-logout {
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links .btn-logout:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 40px var(--shadow);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: slideUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: slideUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #238276;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px var(--shadow);
+            margin-bottom: 2rem;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+
+        /* Forms */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        /* Search & Filter */
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-bar input,
+        .search-bar select {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        /* Donor List */
+        .donor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .donor-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .donor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow);
+            border-color: var(--primary);
+        }
+
+        .blood-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .donor-info h3 {
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .donor-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .donor-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-unavailable {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .donor-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            border-radius: 20px;
+        }
+
+        /* Messages */
+        .message-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            height: 600px;
+        }
+
+        .message-list {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1rem;
+            overflow-y: auto;
+            border: 2px solid var(--border);
+        }
+
+        .message-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .message-item:hover {
+            background: var(--bg);
+        }
+
+        .message-item.active {
+            background: var(--bg);
+            border-left: 4px solid var(--primary);
+        }
+
+        .message-chat {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            border: 2px solid var(--border);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+            padding: 1rem;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            padding: 0.875rem;
+            border-radius: 15px;
+            max-width: 70%;
+        }
+
+        .chat-message.sent {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+        }
+
+        .chat-message.received {
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 25px;
+            font-size: 1rem;
+        }
+
+        .chat-input button {
+            padding: 0.875rem 1.5rem;
+            border-radius: 25px;
+        }
+
+        /* Admin Panel */
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .pending-list {
+            margin-top: 2rem;
+        }
+
+        .pending-card {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pending-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .pending-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(230, 57, 70, 0.05);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        /* Setup Instructions */
+        .setup-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .setup-box h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .setup-box ol {
+            margin-left: 1.5rem;
+            line-height: 2;
+        }
+
+        .setup-box code {
+            background: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-family: monospace;
+            color: var(--primary);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .message-container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .message-list {
+                display: none;
+            }
+
+            .donor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-light);
+        }
+
+        .empty-state h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .spinner {
+            border: 3px solid var(--border);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">BloodConnect</div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="showPage('home')">Home</a></li>
+                <li id="navDonors"><a onclick="showPage('donors')">Find Donors</a></li>
+                <li id="navMessages"><a onclick="showPage('messages')">Messages</a></li>
+                <li id="navAdmin" style="display: none;"><a onclick="showPage('admin')">Admin</a></li>
+                <li id="navProfile" style="display: none;"><a onclick="showPage('profile')">Profile</a></li>
+                <li id="navLogin"><a onclick="showPage('login')">Login</a></li>
+                <li id="navLogout" style="display: none;"><a class="btn-logout" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <div class="hero">
+                <h1>Save Lives, Donate Blood</h1>
+                <p>Connect with donors and recipients in your area. Every drop counts.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="showPage('register')" id="heroRegisterBtn">Register as Donor</button>
+                    <button class="btn btn-secondary" onclick="showPage('donors')">Find Donors</button>
+                </div>
+            </div>
+
+            <!-- Statistics Dashboard -->
+            <div class="card" style="margin-top: 2rem;">
+                <h2 style="text-align: center; margin-bottom: 2rem;">🩸 Platform Statistics</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center;">
+                        <h3 id="statTotalDonors" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                        <p style="opacity: 0.9;">Total Donors</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--success) 0%, #228b7b 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center;">
+                        <h3 id="statAvailable" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                        <p style="opacity: 0.9;">Available Now</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--secondary) 0%, #3a6578 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center;">
+                        <h3 id="statBloodGroups" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                        <p style="opacity: 0.9;">Blood Groups</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--accent) 0%, #e76f51 100%); color: white; padding: 2rem; border-radius: 12px; text-align: center;">
+                        <h3 id="statRequests" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                        <p style="opacity: 0.9;">Active Requests</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blood Request Section -->
+            <div class="card" style="margin-top: 2rem;" id="bloodRequestSection">
+                <h2>🚨 Urgent Blood Requests</h2>
+                <div id="bloodRequestsList">
+                    <div class="empty-state">
+                        <h3>No urgent requests</h3>
+                        <p>All clear! No urgent blood needed right now.</p>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="showCreateRequest()" id="createRequestBtn" style="margin-top: 1rem; display: none;">
+                    + Create Blood Request
+                </button>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h2>Why Donate Blood?</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🏥</div>
+                        <h3>Save Lives</h3>
+                        <p style="color: var(--text-light);">One donation can save up to 3 lives</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">⚡</div>
+                        <h3>Quick & Easy</h3>
+                        <p style="color: var(--text-light);">The process takes less than an hour</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+                        <h3>Community Impact</h3>
+                        <p style="color: var(--text-light);">Help your local community in need</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="card" style="max-width: 500px; margin: 3rem auto;">
+                <h2>Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger" style="width: 100%; margin-top: 1rem;">Login</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem; color: var(--text-light);">
+                    Don't have an account? <a href="#" onclick="showPage('register')" style="color: var(--primary); font-weight: 600;">Register here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Registration Page -->
+        <div id="register" class="page">
+            <div class="card">
+                <h2>Register as Blood Donor</h2>
+                <form onsubmit="handleRegister(event)" id="registerForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="regName" pattern="[A-Za-z\s]+" title="Name should contain only letters and spaces" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" id="regEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password *</label>
+                            <input type="password" id="regPassword" minlength="6" required oninput="checkPasswordStrength()">
+                            <div id="passwordStrength" style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                <div style="display: flex; gap: 0.25rem; margin-bottom: 0.5rem;">
+                                    <div id="strength1" style="height: 4px; flex: 1; background: #ddd; border-radius: 2px;"></div>
+                                    <div id="strength2" style="height: 4px; flex: 1; background: #ddd; border-radius: 2px;"></div>
+                                    <div id="strength3" style="height: 4px; flex: 1; background: #ddd; border-radius: 2px;"></div>
+                                    <div id="strength4" style="height: 4px; flex: 1; background: #ddd; border-radius: 2px;"></div>
+                                </div>
+                                <p id="strengthText" style="margin: 0; color: var(--text-light);"></p>
+                                <ul style="margin: 0.5rem 0 0 0; padding-left: 1.5rem; font-size: 0.8rem; color: var(--text-light);">
+                                    <li>At least 8 characters</li>
+                                    <li>Include uppercase & lowercase letters</li>
+                                    <li>Include at least one number</li>
+                                    <li>Include special character (!@#$%^&*)</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password *</label>
+                            <input type="password" id="regConfirmPassword" minlength="6" required oninput="checkPasswordMatch()">
+                            <p id="passwordMatch" style="margin-top: 0.5rem; font-size: 0.85rem;"></p>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="regPhone" pattern="[0-9]{10}" title="Phone number must be exactly 10 digits" maxlength="10" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Group *</label>
+                            <select id="regBloodGroup" required>
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Age *</label>
+                            <input type="number" id="regAge" min="18" max="65" required>
+                        </div>
+                        <div class="form-group">
+                            <label>City *</label>
+                            <input type="text" id="regCity" pattern="[A-Za-z\s]+" title="City should contain only letters and spaces" required>
+                        </div>
+                        <div class="form-group">
+                            <label>State *</label>
+                            <input type="text" id="regState" pattern="[A-Za-z\s]+" title="State should contain only letters and spaces" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea id="regAddress" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Verification Document (ID/Blood Donor Card) *</label>
+                        <div class="file-upload" onclick="document.getElementById('regFile').click()">
+                            <p>📄 Click to upload document</p>
+                            <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.5rem;">Supported: PDF, JPG, PNG (Max 5MB)</p>
+                            <input type="file" id="regFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                        <p id="fileName" style="margin-top: 0.5rem; color: var(--success); font-weight: 500;"></p>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="regAvailable">
+                        <label for="regAvailable">I am currently available to donate blood</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger" style="width: 100%; margin-top: 2rem; padding: 1rem;">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Donors List Page -->
+        <div id="donors" class="page">
+            <div class="card">
+                <h2>Find Blood Donors</h2>
+                <div class="search-bar">
+                    <input type="text" id="searchName" placeholder="Search by name or location..." onkeyup="filterDonors()">
+                    <select id="filterBloodGroup" onchange="filterDonors()">
+                        <option value="">All Blood Groups</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                    <select id="filterAvailability" onchange="filterDonors()">
+                        <option value="">All Status</option>
+                        <option value="available">Available</option>
+                        <option value="unavailable">Unavailable</option>
+                    </select>
+                </div>
+                <div id="donorsList" class="donor-grid">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading donors...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messages" class="page">
+            <div class="card">
+                <h2>Messages</h2>
+                <div class="message-container">
+                    <div class="message-list" id="conversationList">
+                        <div class="empty-state">
+                            <h3>No conversations yet</h3>
+                            <p>Start messaging donors from the Find Donors page</p>
+                        </div>
+                    </div>
+                    <div class="message-chat" id="messageChat">
+                        <div class="empty-state">
+                            <h3>Select a conversation</h3>
+                            <p>Choose a conversation from the left to start messaging</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile" class="page">
+            <div class="card">
+                <h2>My Profile</h2>
+                <div id="profileContent">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading profile...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin" class="page">
+            <div class="card">
+                <h2>Admin Dashboard</h2>
+                <div class="admin-stats">
+                    <div class="stat-card">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--success) 0%, #238276 100%);">
+                        <h3 id="approvedUsers">0</h3>
+                        <p>Approved Donors</p>
+                    </div>
+                    <div class="stat-card" style="background: linear-gradient(135deg, var(--accent) 0%, #e76f51 100%);">
+                        <h3 id="pendingUsers">0</h3>
+                        <p>Pending Approval</p>
+                    </div>
+                </div>
+
+                <h3 style="margin: 2rem 0 1rem;">Pending Approvals</h3>
+                <div id="pendingList">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Loading pending approvals...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+    <script>
+        // ⚠️ CLOUDINARY CONFIGURATION
+        // Replace with your Cloudinary details (get from cloudinary.com - FREE, no card needed!)
+        const CLOUDINARY_CLOUD_NAME = "drnrjr3mw"; // e.g., "demo-cloud"
+        const CLOUDINARY_UPLOAD_PRESET = "bloodconnect_docs"; // e.g., "bloodconnect_docs"
+
+        // ⚠️ FIREBASE CONFIGURATION
+        // Get this from Firebase Console → Project Settings → Your apps
+        const firebaseConfig = {
+  	 apiKey: "AIzaSyBYGwWwuLtK9OzyLmQMgVxLouqqU4D5Zg4",
+  	 authDomain: "bloodconnect-f47ea.firebaseapp.com",
+  	 projectId: "bloodconnect-f47ea",
+  	 storageBucket: "bloodconnect-f47ea.firebasestorage.app",
+  	 messagingSenderId: "230078791312",
+  	 appId: "1:230078791312:web:c0c9ffe28db310b4d86215"
+	};
+
+
+        // Initialize Firebase
+        let app, auth, db;
+        let currentUser = null;
+        let allDonors = [];
+
+        try {
+            app = firebase.initializeApp(firebaseConfig);
+            auth = firebase.auth();
+            db = firebase.firestore();
+        } catch (error) {
+            console.error("Firebase initialization error:", error);
+            alert("Firebase not configured properly. Please check your configuration.");
+        }
+
+        // Auth State Observer
+        auth.onAuthStateChanged(async (user) => {
+            if (user) {
+                // User is signed in
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                if (userDoc.exists) {
+                    currentUser = { uid: user.uid, ...userDoc.data() };
+                    updateNavigation();
+                    
+                    // Auto-redirect admin to admin panel
+                    if (currentUser.role === 'admin') {
+                        showPage('admin');
+                    }
+                }
+            } else {
+                currentUser = null;
+                updateNavigation();
+            }
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'home') {
+                loadHomeStatistics();
+                loadBloodRequests();
+                updateNavigation();
+            } else if (pageId === 'donors') {
+                loadDonors();
+            } else if (pageId === 'messages') {
+                loadMessages();
+            } else if (pageId === 'admin') {
+                loadAdminPanel();
+            } else if (pageId === 'profile') {
+                loadProfile();
+            }
+        }
+
+        // Password Strength Checker
+        function checkPasswordStrength() {
+            const password = document.getElementById('regPassword').value;
+            let strength = 0;
+            
+            // Check length
+            if (password.length >= 8) strength++;
+            
+            // Check for uppercase and lowercase
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            
+            // Check for numbers
+            if (/[0-9]/.test(password)) strength++;
+            
+            // Check for special characters
+            if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
+            
+            // Update strength bars
+            const bars = ['strength1', 'strength2', 'strength3', 'strength4'];
+            const colors = ['#e63946', '#f4a261', '#2a9d8f', '#2a9d8f'];
+            const texts = ['Weak', 'Fair', 'Good', 'Strong'];
+            const textColors = ['#e63946', '#f4a261', '#2a9d8f', '#2a9d8f'];
+            
+            bars.forEach((bar, index) => {
+                const element = document.getElementById(bar);
+                if (index < strength) {
+                    element.style.background = colors[strength - 1];
+                } else {
+                    element.style.background = '#ddd';
+                }
+            });
+            
+            const strengthText = document.getElementById('strengthText');
+            if (password.length === 0) {
+                strengthText.textContent = '';
+            } else {
+                strengthText.textContent = `Password strength: ${texts[strength - 1] || 'Too Weak'}`;
+                strengthText.style.color = textColors[strength - 1] || '#e63946';
+            }
+            
+            // Also check match if confirm password has value
+            if (document.getElementById('regConfirmPassword').value) {
+                checkPasswordMatch();
+            }
+        }
+        
+        // Password Match Checker
+        function checkPasswordMatch() {
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const matchElement = document.getElementById('passwordMatch');
+            
+            if (confirmPassword.length === 0) {
+                matchElement.textContent = '';
+                return;
+            }
+            
+            if (password === confirmPassword) {
+                matchElement.textContent = '✓ Passwords match';
+                matchElement.style.color = 'var(--success)';
+            } else {
+                matchElement.textContent = '✗ Passwords do not match';
+                matchElement.style.color = 'var(--primary)';
+            }
+        }
+
+        // File upload display
+        document.getElementById('regFile')?.addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.getElementById('fileName').textContent = `✓ ${fileName}`;
+            }
+        });
+
+        // Login
+        async function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                showPage('home');
+                alert('Login successful!');
+            } catch (error) {
+                alert('Login failed: ' + error.message);
+            }
+        }
+
+        // Register
+        async function handleRegister(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const file = document.getElementById('regFile').files[0];
+            
+            // Check if passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match! Please make sure both passwords are the same.');
+                return;
+            }
+            
+            // Check password strength (minimum requirements)
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long for security.');
+                return;
+            }
+            
+            if (!file) {
+                alert('Please upload a verification document');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB');
+                return;
+            }
+
+            try {
+                let user;
+                let isReturningUser = false;
+                
+                // Try to create new account
+                try {
+                    const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                    user = userCredential.user;
+                } catch (authError) {
+                    // If email already exists, check if user was rejected
+                    if (authError.code === 'auth/email-already-in-use') {
+                        // Try to sign in and check status
+                        try {
+                            const signInCredential = await auth.signInWithEmailAndPassword(email, password);
+                            user = signInCredential.user;
+                            
+                            // Check if this user was rejected
+                            const existingDoc = await db.collection('users').doc(user.uid).get();
+                            
+                            if (existingDoc.exists) {
+                                const userData = existingDoc.data();
+                                if (userData.status === 'rejected') {
+                                    isReturningUser = true;
+                                } else {
+                                    await auth.signOut();
+                                    alert('This email is already registered. Please login instead.');
+                                    return;
+                                }
+                            }
+                        } catch (signInError) {
+                            alert('Email already in use with different password. Please try logging in or use password reset.');
+                            return;
+                        }
+                    } else {
+                        throw authError;
+                    }
+                }
+
+                // Upload document to Cloudinary
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
+                
+                const uploadResponse = await fetch(
+                    `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/upload`,
+                    {
+                        method: 'POST',
+                        body: formData
+                    }
+                );
+                
+                if (!uploadResponse.ok) {
+                    throw new Error('File upload failed. Please check your Cloudinary configuration.');
+                }
+                
+                const uploadData = await uploadResponse.json();
+                const documentURL = uploadData.secure_url;
+
+                // Save or update user data in Firestore
+                const userData = {
+                    name: document.getElementById('regName').value,
+                    email: email,
+                    phone: document.getElementById('regPhone').value,
+                    bloodGroup: document.getElementById('regBloodGroup').value,
+                    age: parseInt(document.getElementById('regAge').value),
+                    city: document.getElementById('regCity').value,
+                    state: document.getElementById('regState').value,
+                    address: document.getElementById('regAddress').value,
+                    available: document.getElementById('regAvailable').checked,
+                    role: 'donor',
+                    status: 'pending',
+                    documentURL: documentURL,
+                    documentName: file.name,
+                    registeredAt: firebase.firestore.FieldValue.serverTimestamp()
+                };
+
+                await db.collection('users').doc(user.uid).set(userData);
+
+                if (isReturningUser) {
+                    alert('Welcome back! Your updated registration has been submitted for admin approval.');
+                } else {
+                    alert('Registration successful! Your account is pending admin approval.');
+                }
+                
+                document.getElementById('registerForm').reset();
+                document.getElementById('fileName').textContent = '';
+                
+                // Sign out the user
+                await auth.signOut();
+                showPage('login');
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('Registration failed: ' + error.message);
+            }
+        }
+
+        // Load Donors
+        async function loadDonors() {
+            const donorsList = document.getElementById('donorsList');
+            donorsList.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading donors...</p></div>';
+
+            try {
+                const snapshot = await db.collection('users')
+                    .where('role', '==', 'donor')
+                    .where('status', '==', 'approved')
+                    .get();
+
+                allDonors = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                displayDonors(allDonors);
+            } catch (error) {
+                donorsList.innerHTML = '<div class="empty-state"><h3>Error loading donors</h3><p>' + error.message + '</p></div>';
+            }
+        }
+
+        function displayDonors(donors) {
+            const donorsList = document.getElementById('donorsList');
+            
+            if (donors.length === 0) {
+                donorsList.innerHTML = '<div class="empty-state"><h3>No donors found</h3><p>Be the first to register as a donor!</p></div>';
+                return;
+            }
+
+            donorsList.innerHTML = donors.map(donor => `
+                <div class="donor-card">
+                    <div class="blood-badge">${donor.bloodGroup}</div>
+                    <div class="donor-info">
+                        <h3>${donor.name}</h3>
+                        <p>📍 ${donor.city}, ${donor.state}</p>
+                        <p>📞 ${donor.phone}</p>
+                        <p>👤 ${donor.age} years old</p>
+                        <span class="donor-status ${donor.available ? 'status-available' : 'status-unavailable'}">
+                            ${donor.available ? '✓ Available' : '✗ Unavailable'}
+                        </span>
+                    </div>
+                    <div class="donor-actions">
+                        ${currentUser && currentUser.uid !== donor.id ? 
+                            `<button class="btn btn-primary btn-small" onclick="startMessage('${donor.id}')">Message</button>` : 
+                            ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Donors
+        function filterDonors() {
+            const searchTerm = document.getElementById('searchName').value.toLowerCase();
+            const bloodGroup = document.getElementById('filterBloodGroup').value;
+            const availability = document.getElementById('filterAvailability').value;
+
+            const filtered = allDonors.filter(donor => {
+                const matchesSearch = donor.name.toLowerCase().includes(searchTerm) || 
+                                    donor.city.toLowerCase().includes(searchTerm) ||
+                                    donor.state.toLowerCase().includes(searchTerm);
+                const matchesBloodGroup = !bloodGroup || donor.bloodGroup === bloodGroup;
+                const matchesAvailability = !availability || 
+                    (availability === 'available' && donor.available) ||
+                    (availability === 'unavailable' && !donor.available);
+
+                return matchesSearch && matchesBloodGroup && matchesAvailability;
+            });
+
+            displayDonors(filtered);
+        }
+
+        // Messaging
+        function startMessage(donorId) {
+            if (!currentUser) {
+                alert('Please login to send messages');
+                showPage('login');
+                return;
+            }
+            showPage('messages');
+            setTimeout(() => openConversation(donorId), 100);
+        }
+
+        async function loadMessages() {
+            if (!currentUser) {
+                showPage('login');
+                return;
+            }
+
+            const conversationList = document.getElementById('conversationList');
+            conversationList.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading messages...</p></div>';
+            
+            try {
+                // Remove orderBy to avoid needing composite index
+                const snapshot = await db.collection('messages')
+                    .where('participants', 'array-contains', currentUser.uid)
+                    .get();
+
+                if (snapshot.empty) {
+                    conversationList.innerHTML = '<div class="empty-state"><h3>No conversations yet</h3><p>Start messaging donors from the Find Donors page!</p></div>';
+                    return;
+                }
+
+                const conversations = await Promise.all(snapshot.docs.map(async doc => {
+                    const data = doc.data();
+                    const partnerId = data.participants.find(id => id !== currentUser.uid);
+                    const partnerDoc = await db.collection('users').doc(partnerId).get();
+                    
+                    if (!partnerDoc.exists) return null;
+                    
+                    return {
+                        id: doc.id,
+                        partnerId: partnerId,
+                        partner: partnerDoc.data(),
+                        lastMessage: data.lastMessage || '',
+                        lastMessageAt: data.lastMessageAt ? data.lastMessageAt.toMillis() : 0
+                    };
+                }));
+
+                const validConversations = conversations.filter(c => c !== null);
+
+                if (validConversations.length === 0) {
+                    conversationList.innerHTML = '<div class="empty-state"><h3>No conversations yet</h3><p>Start messaging donors from the Find Donors page!</p></div>';
+                    return;
+                }
+
+                // Sort by lastMessageAt in JavaScript instead of Firestore
+                validConversations.sort((a, b) => b.lastMessageAt - a.lastMessageAt);
+
+                conversationList.innerHTML = validConversations.map(conv => `
+                    <div class="message-item" onclick="openConversation('${conv.partnerId}')">
+                        <h4>${conv.partner.name}</h4>
+                        <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 0.3rem;">
+                            ${conv.lastMessage.substring(0, 40)}${conv.lastMessage.length > 40 ? '...' : ''}
+                        </p>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                conversationList.innerHTML = '<div class="empty-state"><h3>No messages yet</h3><p>Start a conversation by clicking "Message" on any donor!</p></div>';
+            }
+        }
+
+        async function openConversation(partnerId) {
+            const messageChat = document.getElementById('messageChat');
+            messageChat.innerHTML = '<div class="loading"><div class="spinner"></div><p>Loading conversation...</p></div>';
+            
+            try {
+                const partnerDoc = await db.collection('users').doc(partnerId).get();
+                const partner = partnerDoc.data();
+
+                // Get conversation ID (sorted UIDs)
+                const conversationId = [currentUser.uid, partnerId].sort().join('_');
+
+                // Load messages without orderBy to avoid needing index
+                const messagesSnapshot = await db.collection('messages')
+                    .doc(conversationId)
+                    .collection('chats')
+                    .get();
+
+                // Sort messages in JavaScript instead
+                const messages = messagesSnapshot.docs
+                    .map(doc => ({
+                        ...doc.data(),
+                        timestamp: doc.data().timestamp ? doc.data().timestamp.toMillis() : 0
+                    }))
+                    .sort((a, b) => a.timestamp - b.timestamp);
+
+                messageChat.innerHTML = `
+                    <h3>${partner.name} (${partner.bloodGroup})</h3>
+                    <div class="chat-messages" id="chatMessages">
+                        ${messages.length === 0 ? '<p style="text-align: center; color: var(--text-light); padding: 2rem;">No messages yet. Start the conversation!</p>' : ''}
+                        ${messages.map(msg => `
+                            <div class="chat-message ${msg.from === currentUser.uid ? 'sent' : 'received'}">
+                                ${msg.text}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type your message..." onkeypress="if(event.key==='Enter') sendMessage('${partnerId}')">
+                        <button class="btn btn-primary" onclick="sendMessage('${partnerId}')">Send</button>
+                    </div>
+                `;
+
+                // Scroll to bottom
+                const chatMessages = document.getElementById('chatMessages');
+                if (chatMessages) {
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            } catch (error) {
+                console.error('Error loading conversation:', error);
+                messageChat.innerHTML = '<div class="empty-state"><h3>Error loading conversation</h3><p>' + error.message + '</p></div>';
+            }
+        }
+
+        async function sendMessage(toId) {
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            const conversationId = [currentUser.uid, toId].sort().join('_');
+
+            try {
+                // Add message to conversation
+                await db.collection('messages')
+                    .doc(conversationId)
+                    .collection('chats')
+                    .add({
+                        from: currentUser.uid,
+                        to: toId,
+                        text: text,
+                        timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+
+                // Update conversation metadata
+                await db.collection('messages').doc(conversationId).set({
+                    participants: [currentUser.uid, toId],
+                    lastMessage: text,
+                    lastMessageAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+
+                input.value = '';
+                openConversation(toId);
+            } catch (error) {
+                alert('Error sending message: ' + error.message);
+            }
+        }
+
+        // Profile
+        async function loadProfile() {
+            if (!currentUser) {
+                showPage('login');
+                return;
+            }
+
+            const profileContent = document.getElementById('profileContent');
+            
+            try {
+                const userDoc = await db.collection('users').doc(currentUser.uid).get();
+                const user = userDoc.data();
+
+                profileContent.innerHTML = `
+                    <div style="max-width: 600px;">
+                        <h3>${user.name}</h3>
+                        <div id="profileView">
+                            <p><strong>Email:</strong> ${user.email}</p>
+                            <p><strong>Phone:</strong> ${user.phone}</p>
+                            <p><strong>Blood Group:</strong> ${user.bloodGroup}</p>
+                            <p><strong>Age:</strong> ${user.age} years</p>
+                            <p><strong>Location:</strong> ${user.city}, ${user.state}</p>
+                            <p><strong>Address:</strong> ${user.address}</p>
+                            <p><strong>Status:</strong> <span class="donor-status status-${user.status}">${user.status}</span></p>
+                            ${user.documentURL ? `<p><strong>Document:</strong> <a href="${user.documentURL}" target="_blank" style="color: var(--primary);">View Document</a></p>` : ''}
+                            <div style="margin-top: 2rem;">
+                                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <input type="checkbox" ${user.available ? 'checked' : ''} onchange="toggleAvailability()">
+                                    <span>Currently available to donate</span>
+                                </label>
+                            </div>
+                            <div style="margin-top: 2rem;">
+                                <button class="btn btn-secondary" onclick="showEditProfile()">✏️ Edit Profile</button>
+                                <button class="btn btn-danger" style="margin-left: 1rem;" onclick="deleteOwnAccount()">🗑️ Delete Account</button>
+                            </div>
+                        </div>
+                        
+                        <div id="profileEdit" style="display: none;">
+                            <form onsubmit="updateProfile(event)">
+                                <div style="margin-bottom: 1rem;">
+                                    <label>Name</label>
+                                    <input type="text" id="editName" class="form-input" value="${user.name}" required>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>Phone</label>
+                                    <input type="tel" id="editPhone" class="form-input" value="${user.phone}" required>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>Blood Group</label>
+                                    <select id="editBloodGroup" class="form-input" required>
+                                        <option value="A+" ${user.bloodGroup === 'A+' ? 'selected' : ''}>A+</option>
+                                        <option value="A-" ${user.bloodGroup === 'A-' ? 'selected' : ''}>A-</option>
+                                        <option value="B+" ${user.bloodGroup === 'B+' ? 'selected' : ''}>B+</option>
+                                        <option value="B-" ${user.bloodGroup === 'B-' ? 'selected' : ''}>B-</option>
+                                        <option value="AB+" ${user.bloodGroup === 'AB+' ? 'selected' : ''}>AB+</option>
+                                        <option value="AB-" ${user.bloodGroup === 'AB-' ? 'selected' : ''}>AB-</option>
+                                        <option value="O+" ${user.bloodGroup === 'O+' ? 'selected' : ''}>O+</option>
+                                        <option value="O-" ${user.bloodGroup === 'O-' ? 'selected' : ''}>O-</option>
+                                    </select>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>Age</label>
+                                    <input type="number" id="editAge" class="form-input" value="${user.age}" min="18" max="65" required>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>City</label>
+                                    <input type="text" id="editCity" class="form-input" value="${user.city}" required>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>State</label>
+                                    <input type="text" id="editState" class="form-input" value="${user.state}" required>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <label>Address</label>
+                                    <textarea id="editAddress" class="form-input" rows="3" required>${user.address}</textarea>
+                                </div>
+                                <p style="color: var(--accent); margin: 1rem 0;">
+                                    ⚠️ Note: After updating, your profile will be sent for admin approval again.
+                                </p>
+                                <div style="display: flex; gap: 1rem;">
+                                    <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+                                    <button type="button" class="btn btn-secondary" onclick="cancelEditProfile()">Cancel</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            } catch (error) {
+                profileContent.innerHTML = '<div class="empty-state"><h3>Error loading profile</h3></div>';
+            }
+        }
+
+        function showEditProfile() {
+            document.getElementById('profileView').style.display = 'none';
+            document.getElementById('profileEdit').style.display = 'block';
+        }
+
+        function cancelEditProfile() {
+            document.getElementById('profileView').style.display = 'block';
+            document.getElementById('profileEdit').style.display = 'none';
+        }
+
+        async function updateProfile(e) {
+            e.preventDefault();
+            
+            try {
+                await db.collection('users').doc(currentUser.uid).update({
+                    name: document.getElementById('editName').value,
+                    phone: document.getElementById('editPhone').value,
+                    bloodGroup: document.getElementById('editBloodGroup').value,
+                    age: parseInt(document.getElementById('editAge').value),
+                    city: document.getElementById('editCity').value,
+                    state: document.getElementById('editState').value,
+                    address: document.getElementById('editAddress').value,
+                    status: 'pending', // Send for re-approval
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                
+                alert('Profile updated! Your changes have been sent for admin approval.');
+                
+                // Update currentUser object
+                currentUser.status = 'pending';
+                
+                loadProfile();
+            } catch (error) {
+                alert('Error updating profile: ' + error.message);
+            }
+        }
+
+        async function deleteOwnAccount() {
+            if (!confirm('Are you sure you want to delete your account? This action cannot be undone!')) return;
+            
+            const confirmText = prompt('Type "DELETE" to confirm account deletion:');
+            if (confirmText !== 'DELETE') {
+                alert('Account deletion cancelled.');
+                return;
+            }
+            
+            try {
+                // Delete user document
+                await db.collection('users').doc(currentUser.uid).delete();
+                
+                // Sign out
+                await auth.signOut();
+                
+                alert('Your account has been deleted successfully.');
+                showPage('home');
+            } catch (error) {
+                alert('Error deleting account: ' + error.message);
+            }
+        }
+
+        async function toggleAvailability() {
+            try {
+                const newAvailability = !currentUser.available;
+                await db.collection('users').doc(currentUser.uid).update({
+                    available: newAvailability
+                });
+                currentUser.available = newAvailability;
+                alert('Availability updated!');
+            } catch (error) {
+                alert('Error updating availability: ' + error.message);
+            }
+        }
+
+        // Admin Panel
+        async function loadAdminPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                alert('Access denied');
+                showPage('home');
+                return;
+            }
+
+            try {
+                const usersSnapshot = await db.collection('users')
+                    .where('role', '==', 'donor')
+                    .get();
+
+                const users = usersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                const totalUsers = users.filter(u => u.status !== 'rejected').length;
+                const approvedUsers = users.filter(u => u.status === 'approved').length;
+                const pendingUsers = users.filter(u => u.status === 'pending').length;
+                const rejectedUsers = users.filter(u => u.status === 'rejected').length;
+
+                document.getElementById('totalUsers').textContent = totalUsers;
+                document.getElementById('approvedUsers').textContent = approvedUsers;
+                document.getElementById('pendingUsers').textContent = pendingUsers;
+
+                const pendingList = users.filter(u => u.status === 'pending');
+                const approvedList = users.filter(u => u.status === 'approved');
+                const rejectedList = users.filter(u => u.status === 'rejected');
+                const pendingListEl = document.getElementById('pendingList');
+                
+                let html = '';
+                
+                // Pending Approvals Section
+                html += '<h3 style="margin: 2rem 0 1rem;">Pending Approvals</h3>';
+                if (pendingList.length === 0) {
+                    html += '<div class="empty-state"><h3>No pending approvals</h3></div>';
+                } else {
+                    html += pendingList.map(user => `
+                        <div class="pending-card">
+                            <div class="pending-card-header">
+                                <div>
+                                    <h3>${user.name}</h3>
+                                    <p style="color: var(--text-light);">Blood Group: ${user.bloodGroup}</p>
+                                </div>
+                                <span class="blood-badge">${user.bloodGroup}</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0;">
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>Phone:</strong> ${user.phone}</p>
+                                <p><strong>Age:</strong> ${user.age} years</p>
+                                <p><strong>Location:</strong> ${user.city}, ${user.state}</p>
+                                ${user.documentURL ? `<p style="grid-column: 1 / -1;"><strong>Document:</strong> <a href="${user.documentURL}" target="_blank" style="color: var(--primary);">View Document</a></p>` : ''}
+                            </div>
+                            <div class="pending-actions">
+                                <button class="btn btn-success btn-small" onclick="approveUser('${user.id}')">✓ Approve</button>
+                                <button class="btn btn-danger btn-small" onclick="rejectUser('${user.id}')">✗ Reject</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                // Approved Users Section
+                html += '<h3 style="margin: 2rem 0 1rem;">Approved Users (Active Donors)</h3>';
+                if (approvedList.length === 0) {
+                    html += '<div class="empty-state"><p>No approved users yet</p></div>';
+                } else {
+                    html += approvedList.map(user => `
+                        <div class="pending-card">
+                            <div class="pending-card-header">
+                                <div>
+                                    <h3>${user.name}</h3>
+                                    <p style="color: var(--text-light);">Blood Group: ${user.bloodGroup} • ${user.available ? '✓ Available' : '✗ Not Available'}</p>
+                                </div>
+                                <span class="blood-badge">${user.bloodGroup}</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0;">
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>Phone:</strong> ${user.phone}</p>
+                                <p><strong>Age:</strong> ${user.age} years</p>
+                                <p><strong>Location:</strong> ${user.city}, ${user.state}</p>
+                                ${user.documentURL ? `<p style="grid-column: 1 / -1;"><strong>Document:</strong> <a href="${user.documentURL}" target="_blank" style="color: var(--primary);">View Document</a></p>` : ''}
+                            </div>
+                            <div class="pending-actions">
+                                <button class="btn btn-danger btn-small" onclick="deleteUser('${user.id}')">🗑️ Delete User</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                // Rejected Users Section (for admin reference)
+                if (rejectedList.length > 0) {
+                    html += '<h3 style="margin: 2rem 0 1rem;">Rejected Users</h3>';
+                    html += '<p style="color: var(--text-light); margin-bottom: 1rem;">These users can re-register. Delete them permanently if needed.</p>';
+                    html += rejectedList.map(user => `
+                        <div class="pending-card" style="opacity: 0.7;">
+                            <div class="pending-card-header">
+                                <div>
+                                    <h3>${user.name}</h3>
+                                    <p style="color: var(--text-light);">Blood Group: ${user.bloodGroup}</p>
+                                </div>
+                                <span class="donor-status status-rejected">Rejected</span>
+                            </div>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1rem 0;">
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>Phone:</strong> ${user.phone}</p>
+                            </div>
+                            <div class="pending-actions">
+                                <button class="btn btn-success btn-small" onclick="approveUser('${user.id}')">✓ Re-approve</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteUser('${user.id}')">🗑️ Delete Permanently</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                pendingListEl.innerHTML = html;
+            } catch (error) {
+                alert('Error loading admin panel: ' + error.message);
+            }
+        }
+
+        async function approveUser(userId) {
+            if (!confirm('Approve this user?')) return;
+            
+            try {
+                await db.collection('users').doc(userId).update({
+                    status: 'approved'
+                });
+                alert('User approved successfully!');
+                loadAdminPanel();
+            } catch (error) {
+                alert('Error approving user: ' + error.message);
+            }
+        }
+
+        async function rejectUser(userId) {
+            if (!confirm('Reject this user? They will be able to register again with the same email.')) return;
+            
+            try {
+                // Change status to rejected instead of deleting
+                await db.collection('users').doc(userId).update({
+                    status: 'rejected'
+                });
+                
+                alert('User rejected. They can register again if needed.');
+                loadAdminPanel();
+            } catch (error) {
+                alert('Error rejecting user: ' + error.message);
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Permanently delete this user? This action cannot be undone!')) return;
+            
+            try {
+                // Delete user document from Firestore
+                await db.collection('users').doc(userId).delete();
+                
+                // Note: This only deletes from Firestore. 
+                // Firebase Auth account will remain (requires Admin SDK to delete)
+                // But user won't be able to login since Firestore data is gone
+                
+                alert('User permanently deleted from database.');
+                loadAdminPanel();
+            } catch (error) {
+                alert('Error deleting user: ' + error.message);
+            }
+        }
+
+        // Logout
+        async function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                try {
+                    await auth.signOut();
+                    showPage('home');
+                } catch (error) {
+                    alert('Error logging out: ' + error.message);
+                }
+            }
+        }
+
+        // Load Home Statistics
+        async function loadHomeStatistics() {
+            try {
+                const usersSnapshot = await db.collection('users')
+                    .where('role', '==', 'donor')
+                    .where('status', '==', 'approved')
+                    .get();
+
+                const donors = usersSnapshot.docs.map(doc => doc.data());
+                const totalDonors = donors.length;
+                const availableDonors = donors.filter(d => d.available).length;
+                const bloodGroups = new Set(donors.map(d => d.bloodGroup)).size;
+
+                // Count active requests
+                const requestsSnapshot = await db.collection('bloodRequests')
+                    .where('status', '==', 'active')
+                    .get();
+                const activeRequests = requestsSnapshot.docs.length;
+
+                // Update stats
+                document.getElementById('statTotalDonors').textContent = totalDonors;
+                document.getElementById('statAvailable').textContent = availableDonors;
+                document.getElementById('statBloodGroups').textContent = bloodGroups;
+                document.getElementById('statRequests').textContent = activeRequests;
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+
+        // Load Blood Requests
+        async function loadBloodRequests() {
+            const requestsList = document.getElementById('bloodRequestsList');
+            
+            try {
+                const snapshot = await db.collection('bloodRequests')
+                    .where('status', '==', 'active')
+                    .get();
+
+                if (snapshot.empty) {
+                    requestsList.innerHTML = '<div class="empty-state"><h3>No urgent requests</h3><p>All clear! No urgent blood needed right now.</p></div>';
+                    return;
+                }
+
+                const requests = await Promise.all(snapshot.docs.map(async doc => {
+                    const data = { id: doc.id, ...doc.data() };
+                    const userDoc = await db.collection('users').doc(data.userId).get();
+                    data.userName = userDoc.exists ? userDoc.data().name : 'Unknown';
+                    return data;
+                }));
+
+                requestsList.innerHTML = requests.map(req => `
+                    <div class="pending-card" style="border-left: 4px solid var(--primary);">
+                        <div class="pending-card-header">
+                            <div>
+                                <h3>🚨 URGENT: ${req.bloodGroup} Blood Needed</h3>
+                                <p style="color: var(--text-light);">Requested by: ${req.userName}</p>
+                            </div>
+                            <span class="blood-badge">${req.bloodGroup}</span>
+                        </div>
+                        <div style="margin: 1rem 0;">
+                            <p><strong>Hospital:</strong> ${req.hospital}</p>
+                            <p><strong>Location:</strong> ${req.city}, ${req.state}</p>
+                            <p><strong>Contact:</strong> ${req.phone}</p>
+                            <p><strong>Units Needed:</strong> ${req.units} unit(s)</p>
+                            <p><strong>Required By:</strong> ${req.requiredDate}</p>
+                            ${req.notes ? `<p><strong>Notes:</strong> ${req.notes}</p>` : ''}
+                        </div>
+                        ${currentUser && currentUser.role !== 'admin' ? `
+                            <button class="btn btn-primary" onclick="respondToRequest('${req.id}', '${req.userName}', '${req.phone}')">
+                                📞 I Can Help
+                            </button>
+                        ` : ''}
+                        ${currentUser?.uid === req.userId || currentUser?.role === 'admin' ? `
+                            <button class="btn btn-success btn-small" onclick="markRequestFulfilled('${req.id}')" style="margin-left: 0.5rem;">
+                                ✓ Mark as Fulfilled
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading blood requests:', error);
+            }
+        }
+
+        // Show Create Request Form
+        function showCreateRequest() {
+            if (!currentUser) {
+                alert('Please login to create a blood request');
+                showPage('login');
+                return;
+            }
+
+            const requestsList = document.getElementById('bloodRequestsList');
+            requestsList.innerHTML = `
+                <form onsubmit="createBloodRequest(event)" style="max-width: 600px;">
+                    <h3 style="margin-bottom: 1.5rem;">Create Urgent Blood Request</h3>
+                    <div class="form-group">
+                        <label>Blood Group Needed *</label>
+                        <select id="requestBloodGroup" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Hospital Name *</label>
+                        <input type="text" id="requestHospital" required>
+                    </div>
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="requestCity" pattern="[A-Za-z\\s]+" title="City should contain only letters and spaces" required>
+                    </div>
+                    <div class="form-group">
+                        <label>State *</label>
+                        <input type="text" id="requestState" pattern="[A-Za-z\\s]+" title="State should contain only letters and spaces" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Phone *</label>
+                        <input type="tel" id="requestPhone" pattern="[0-9]{10}" title="Phone number must be exactly 10 digits" maxlength="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Units Needed *</label>
+                        <input type="number" id="requestUnits" min="1" max="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Required By (Date) *</label>
+                        <input type="date" id="requestDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Notes</label>
+                        <textarea id="requestNotes" rows="3" placeholder="Any additional information..."></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">🚨 Create Urgent Request</button>
+                        <button type="button" class="btn btn-secondary" onclick="loadBloodRequests()">Cancel</button>
+                    </div>
+                </form>
+            `;
+        }
+
+        // Create Blood Request
+        async function createBloodRequest(e) {
+            e.preventDefault();
+
+            try {
+                await db.collection('bloodRequests').add({
+                    userId: currentUser.uid,
+                    bloodGroup: document.getElementById('requestBloodGroup').value,
+                    hospital: document.getElementById('requestHospital').value,
+                    city: document.getElementById('requestCity').value,
+                    state: document.getElementById('requestState').value,
+                    phone: document.getElementById('requestPhone').value,
+                    units: parseInt(document.getElementById('requestUnits').value),
+                    requiredDate: document.getElementById('requestDate').value,
+                    notes: document.getElementById('requestNotes').value,
+                    status: 'active',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                alert('Blood request created successfully! Donors will be able to see it.');
+                
+                // Reset the form and show requests list
+                loadBloodRequests();
+                loadHomeStatistics();
+            } catch (error) {
+                console.error('Error creating request:', error);
+                alert('Error creating request: ' + error.message + '\n\nPlease make sure Firestore security rules allow creating blood requests.');
+            }
+        }
+
+        // Respond to Blood Request
+        function respondToRequest(requestId, requesterName, phone) {
+            if (confirm(`Contact ${requesterName} at ${phone}?\n\nThis will open your phone dialer.`)) {
+                window.location.href = `tel:${phone}`;
+            }
+        }
+
+        // Mark Request as Fulfilled
+        async function markRequestFulfilled(requestId) {
+            if (!confirm('Mark this request as fulfilled?')) return;
+
+            try {
+                await db.collection('bloodRequests').doc(requestId).update({
+                    status: 'fulfilled',
+                    fulfilledAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                alert('Request marked as fulfilled!');
+                loadBloodRequests();
+                loadHomeStatistics();
+            } catch (error) {
+                alert('Error updating request: ' + error.message);
+            }
+        }
+
+        // Update Navigation based on login state
+        function updateNavigation() {
+            const isLoggedIn = currentUser !== null;
+            const isAdmin = currentUser?.role === 'admin';
+
+            document.getElementById('navLogin').style.display = isLoggedIn ? 'none' : 'block';
+            document.getElementById('navLogout').style.display = isLoggedIn ? 'block' : 'none';
+            document.getElementById('navProfile').style.display = isLoggedIn && !isAdmin ? 'block' : 'none';
+            document.getElementById('navAdmin').style.display = isAdmin ? 'block' : 'none';
+            document.getElementById('navMessages').style.display = isLoggedIn ? 'block' : 'none';
+            
+            // Hide register button on home page when logged in
+            const heroRegisterBtn = document.getElementById('heroRegisterBtn');
+            if (heroRegisterBtn) {
+                heroRegisterBtn.style.display = isLoggedIn ? 'none' : 'inline-block';
+            }
+            
+            // Show create request button only for logged in donors
+            const createRequestBtn = document.getElementById('createRequestBtn');
+            if (createRequestBtn) {
+                createRequestBtn.style.display = (isLoggedIn && !isAdmin) ? 'block' : 'none';
+            }
+            
+            // Load statistics and requests on home page
+            if (document.getElementById('home').classList.contains('active')) {
+                loadHomeStatistics();
+                loadBloodRequests();
+            }
+        }
+
+        // Initialize
+        updateNavigation();
+    </script>
+</body>
+</html>
